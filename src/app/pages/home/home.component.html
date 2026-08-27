@@ -1,0 +1,38 @@
+<section class="hero">
+  <p class="hero__eyebrow">Dispensary Notes · Skincare, plainly explained</p>
+  <h1 class="hero__title">Budget skincare that actually earns its shelf space.</h1>
+  <p class="hero__dek">
+    Every product recommendation here is picked for one job: does it work for
+    Indian skin, in Indian weather, without costing a full paycheck. No 12-step
+    routines, no filler.
+  </p>
+</section>
+
+<app-ad-slot label="leaderboard" position="block"></app-ad-slot>
+
+<section class="index">
+  <div class="index__head">
+    <h2>Latest Notes</h2>
+    <span class="index__count">{{ articles.length }} articles</span>
+  </div>
+
+  <div class="label-grid">
+    <a
+      class="label-card"
+      *ngFor="let article of articles"
+      [routerLink]="['/article', article.slug]"
+    >
+      <div class="label-card__tags">
+        <span class="chip">{{ article.skinType }}</span>
+        <span class="chip chip--berry">{{ article.budgetTag }}</span>
+      </div>
+      <h3 class="label-card__title">{{ article.title }}</h3>
+      <p class="label-card__dek">{{ article.dek }}</p>
+      <div class="label-card__meta">
+        <span>{{ article.published }}</span>
+        <span class="dot">·</span>
+        <span>{{ article.readMinutes }} min read</span>
+      </div>
+    </a>
+  </div>
+</section>

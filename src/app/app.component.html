@@ -1,0 +1,20 @@
+<div class="shell">
+  <header class="site-header">
+    <a routerLink="/" class="brand">
+      <span class="brand__mark">DN</span>
+      <span class="brand__name">Dispensary Notes</span>
+    </a>
+    <nav class="site-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Notes</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Dispensary Notes. Editorial picks, clearly labelled ads.</p>
+  </footer>
+</div>

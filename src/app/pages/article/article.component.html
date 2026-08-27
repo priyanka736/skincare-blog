@@ -1,0 +1,64 @@
+<ng-container *ngIf="article; else notFound">
+  <a routerLink="/" class="back-link">← All notes</a>
+
+  <article class="post">
+    <header class="post__header">
+      <div class="post__tags">
+        <span class="chip">{{ article.skinType }}</span>
+        <span class="chip chip--berry">{{ article.budgetTag }}</span>
+      </div>
+      <h1 class="post__title">{{ article.title }}</h1>
+      <p class="post__dek">{{ article.dek }}</p>
+      <p class="post__note">{{ article.heroNote }}</p>
+      <div class="post__meta">
+        <span>{{ article.published }}</span>
+        <span class="dot">·</span>
+        <span>{{ article.readMinutes }} min read</span>
+      </div>
+    </header>
+
+    <app-ad-slot label="in-article top" position="block"></app-ad-slot>
+
+    <div class="post__body">
+      <p *ngFor="let p of article.intro">{{ p }}</p>
+
+      <ng-container *ngFor="let section of article.sections; let i = index">
+        <h2 *ngIf="section.heading">{{ section.heading }}</h2>
+        <p *ngFor="let p of section.paragraphs">{{ p }}</p>
+        <app-ad-slot
+          *ngIf="i === 0"
+          label="in-article mid"
+          position="inline"
+        ></app-ad-slot>
+      </ng-container>
+
+      <div class="takeaway">
+        <span class="takeaway__label">Takeaway</span>
+        <p>{{ article.takeaway }}</p>
+      </div>
+    </div>
+
+    <app-ad-slot label="in-article bottom" position="block"></app-ad-slot>
+  </article>
+
+  <section class="related" *ngIf="related.length">
+    <h2 class="related__head">Read next</h2>
+    <div class="related__list">
+      <a
+        class="related__item"
+        *ngFor="let r of related"
+        [routerLink]="['/article', r.slug]"
+      >
+        <span class="chip">{{ r.skinType }}</span>
+        <span class="related__title">{{ r.title }}</span>
+      </a>
+    </div>
+  </section>
+</ng-container>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <p>This note doesn't exist yet.</p>
+    <a routerLink="/">← Back to all notes</a>
+  </div>
+</ng-template>
